@@ -1,10 +1,8 @@
 ﻿const express = require('express');
 const app = express();
 
-// this is needed to read data from the form
 app.use(express.urlencoded({ extended: true }));
 
-// css
 const style = `
 <style>
   body { font-family: Arial; background: #f2f2f2; text-align: center; }
@@ -20,7 +18,6 @@ const style = `
 
 const head = `<meta name="viewport" content="width=device-width, initial-scale=1">` + style;
 
-// main page
 app.get('/', (req, res) => {
   res.send(`
     ${head}
@@ -60,11 +57,10 @@ app.get('/', (req, res) => {
   `);
 });
 
-// calculating bmi
 app.post('/calculate-bmi', (req, res) => {
   const weight = Number(Number(req.body.weight).toFixed(2));
   const height = Number(Number(req.body.height).toFixed(2));
-  // server validation
+  
   if (!Number.isFinite(weight) || !Number.isFinite(height) || weight <= 0 || height <= 0) {
     res.status(400).send(`
       ${head}
